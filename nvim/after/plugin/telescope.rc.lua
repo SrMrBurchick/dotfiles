@@ -82,11 +82,6 @@ vim.keymap.set('n', ';f',
             cwd = get_cwd()
         })
     end)
-vim.keymap.set('n', ';r', function()
-    builtin.live_grep({
-        cwd = get_cwd()
-    })
-end)
 vim.keymap.set('n', '\\\\', function()
     builtin.buffers()
 end)

@@ -74,11 +74,25 @@ function M.setup()
     capabilities.textDocument.semanticTokens = nil
 
     vim.lsp.config('clangd', {
-        cmd = {
-            'clangd', '--background-index', '--clang-tidy=false',
-            '--completion-style=detailed', '--header-insertion=never',
-            '--log=error', '--function-arg-placeholders=true',
-        },
+cmd = {
+    "clangd",
+    "--background-index",
+    "--clang-tidy=false",
+    "--completion-style=detailed",
+    "--header-insertion=never",
+    "--function-arg-placeholders=true",
+
+    "--hidden-features",
+    "--tweaks=DefineOutline",
+    "--all-scopes-completion=false",
+
+    "--log=verbose",
+},
+        -- cmd = {
+        --     'clangd', '--background-index', '--clang-tidy=false',
+        --     '--completion-style=detailed', '--header-insertion=never',
+        --     '--log=error', '--function-arg-placeholders=true',
+        -- },
         filetypes = { 'c', 'cpp' },
         root_markers = { 'compile_commands.json', '.p4config', '.p4ignore.txt' },
         root_dir = M.root_dir, -- also recognizes *.uproject, without recursive globbing

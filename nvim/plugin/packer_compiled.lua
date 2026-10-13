@@ -49,8 +49,8 @@ local function save_profiles(threshold)
 end
 
 time([[Luarocks path setup]], true)
-local package_path_str = "/home/srmrburchick/.cache/nvim/packer_hererocks/2.1.1787165859/share/lua/5.1/?.lua;/home/srmrburchick/.cache/nvim/packer_hererocks/2.1.1787165859/share/lua/5.1/?/init.lua;/home/srmrburchick/.cache/nvim/packer_hererocks/2.1.1787165859/lib/luarocks/rocks-5.1/?.lua;/home/srmrburchick/.cache/nvim/packer_hererocks/2.1.1787165859/lib/luarocks/rocks-5.1/?/init.lua"
-local install_cpath_pattern = "/home/srmrburchick/.cache/nvim/packer_hererocks/2.1.1787165859/lib/lua/5.1/?.so"
+local package_path_str = "C:\\Users\\S50A6~1.BUR\\AppData\\Local\\Temp\\nvim\\packer_hererocks\\2.1.1774638290\\share\\lua\\5.1\\?.lua;C:\\Users\\S50A6~1.BUR\\AppData\\Local\\Temp\\nvim\\packer_hererocks\\2.1.1774638290\\share\\lua\\5.1\\?\\init.lua;C:\\Users\\S50A6~1.BUR\\AppData\\Local\\Temp\\nvim\\packer_hererocks\\2.1.1774638290\\lib\\luarocks\\rocks-5.1\\?.lua;C:\\Users\\S50A6~1.BUR\\AppData\\Local\\Temp\\nvim\\packer_hererocks\\2.1.1774638290\\lib\\luarocks\\rocks-5.1\\?\\init.lua"
+local install_cpath_pattern = "C:\\Users\\S50A6~1.BUR\\AppData\\Local\\Temp\\nvim\\packer_hererocks\\2.1.1774638290\\lib\\lua\\5.1\\?.so"
 if not string.find(package.path, package_path_str, 1, true) then
   package.path = package.path .. ';' .. package_path_str
 end
@@ -76,222 +76,227 @@ time([[Defining packer_plugins]], true)
 _G.packer_plugins = {
   LuaSnip = {
     loaded = true,
-    path = "/home/srmrburchick/.local/share/nvim/site/pack/packer/start/LuaSnip",
+    path = "C:\\Users\\s.bura\\AppData\\Local\\nvim-data\\site\\pack\\packer\\start\\LuaSnip",
     url = "https://github.com/L3MON4D3/LuaSnip"
   },
   ["awesome-vim-colorschemes"] = {
     loaded = true,
-    path = "/home/srmrburchick/.local/share/nvim/site/pack/packer/start/awesome-vim-colorschemes",
+    path = "C:\\Users\\s.bura\\AppData\\Local\\nvim-data\\site\\pack\\packer\\start\\awesome-vim-colorschemes",
     url = "https://github.com/rafi/awesome-vim-colorschemes"
   },
   ["buffer_highlight.nvim"] = {
     loaded = true,
-    path = "/home/srmrburchick/.local/share/nvim/site/pack/packer/start/buffer_highlight.nvim",
-    url = "/home/srmrburchick/Projects/buffer_highlight.nvim"
+    path = "C:\\Users\\s.bura\\AppData\\Local\\nvim-data\\site\\pack\\packer\\start\\buffer_highlight.nvim",
+    url = "https://github.com/C:/Users/s.bura/Projects/buffer_highlight.nvim"
   },
   ["cmp-buffer"] = {
     loaded = true,
-    path = "/home/srmrburchick/.local/share/nvim/site/pack/packer/start/cmp-buffer",
+    path = "C:\\Users\\s.bura\\AppData\\Local\\nvim-data\\site\\pack\\packer\\start\\cmp-buffer",
     url = "https://github.com/hrsh7th/cmp-buffer"
   },
   ["cmp-nvim-lsp"] = {
     loaded = true,
-    path = "/home/srmrburchick/.local/share/nvim/site/pack/packer/start/cmp-nvim-lsp",
+    path = "C:\\Users\\s.bura\\AppData\\Local\\nvim-data\\site\\pack\\packer\\start\\cmp-nvim-lsp",
     url = "https://github.com/hrsh7th/cmp-nvim-lsp"
   },
   ["cmp-path"] = {
     loaded = true,
-    path = "/home/srmrburchick/.local/share/nvim/site/pack/packer/start/cmp-path",
+    path = "C:\\Users\\s.bura\\AppData\\Local\\nvim-data\\site\\pack\\packer\\start\\cmp-path",
     url = "https://github.com/hrsh7th/cmp-path"
   },
   cmp_luasnip = {
     loaded = true,
-    path = "/home/srmrburchick/.local/share/nvim/site/pack/packer/start/cmp_luasnip",
+    path = "C:\\Users\\s.bura\\AppData\\Local\\nvim-data\\site\\pack\\packer\\start\\cmp_luasnip",
     url = "https://github.com/saadparwaiz1/cmp_luasnip"
   },
   ["csvview.nvim"] = {
     loaded = true,
-    path = "/home/srmrburchick/.local/share/nvim/site/pack/packer/start/csvview.nvim",
+    path = "C:\\Users\\s.bura\\AppData\\Local\\nvim-data\\site\\pack\\packer\\start\\csvview.nvim",
     url = "https://github.com/hat0uma/csvview.nvim"
   },
   ["cyberdream.nvim"] = {
     loaded = true,
-    path = "/home/srmrburchick/.local/share/nvim/site/pack/packer/start/cyberdream.nvim",
+    path = "C:\\Users\\s.bura\\AppData\\Local\\nvim-data\\site\\pack\\packer\\start\\cyberdream.nvim",
     url = "https://github.com/scottmckendry/cyberdream.nvim"
   },
   ["friendly-snippets"] = {
     loaded = true,
-    path = "/home/srmrburchick/.local/share/nvim/site/pack/packer/start/friendly-snippets",
+    path = "C:\\Users\\s.bura\\AppData\\Local\\nvim-data\\site\\pack\\packer\\start\\friendly-snippets",
     url = "https://github.com/rafamadriz/friendly-snippets"
   },
   ["lspkind.nvim"] = {
     loaded = true,
-    path = "/home/srmrburchick/.local/share/nvim/site/pack/packer/start/lspkind.nvim",
+    path = "C:\\Users\\s.bura\\AppData\\Local\\nvim-data\\site\\pack\\packer\\start\\lspkind.nvim",
     url = "https://github.com/onsails/lspkind.nvim"
   },
   ["lspsaga.nvim"] = {
     loaded = true,
-    path = "/home/srmrburchick/.local/share/nvim/site/pack/packer/start/lspsaga.nvim",
+    path = "C:\\Users\\s.bura\\AppData\\Local\\nvim-data\\site\\pack\\packer\\start\\lspsaga.nvim",
     url = "https://github.com/glepnir/lspsaga.nvim"
   },
   ["lualine.nvim"] = {
     loaded = true,
-    path = "/home/srmrburchick/.local/share/nvim/site/pack/packer/start/lualine.nvim",
+    path = "C:\\Users\\s.bura\\AppData\\Local\\nvim-data\\site\\pack\\packer\\start\\lualine.nvim",
     url = "https://github.com/nvim-lualine/lualine.nvim"
   },
   ["markdown-preview.nvim"] = {
     loaded = true,
-    path = "/home/srmrburchick/.local/share/nvim/site/pack/packer/start/markdown-preview.nvim",
+    path = "C:\\Users\\s.bura\\AppData\\Local\\nvim-data\\site\\pack\\packer\\start\\markdown-preview.nvim",
     url = "https://github.com/iamcco/markdown-preview.nvim"
   },
   ["mason-lspconfig.nvim"] = {
     loaded = true,
-    path = "/home/srmrburchick/.local/share/nvim/site/pack/packer/start/mason-lspconfig.nvim",
+    path = "C:\\Users\\s.bura\\AppData\\Local\\nvim-data\\site\\pack\\packer\\start\\mason-lspconfig.nvim",
     url = "https://github.com/williamboman/mason-lspconfig.nvim"
   },
   ["mason-nvim-dap.nvim"] = {
     loaded = true,
-    path = "/home/srmrburchick/.local/share/nvim/site/pack/packer/start/mason-nvim-dap.nvim",
+    path = "C:\\Users\\s.bura\\AppData\\Local\\nvim-data\\site\\pack\\packer\\start\\mason-nvim-dap.nvim",
     url = "https://github.com/jay-babu/mason-nvim-dap.nvim"
   },
   ["mason.nvim"] = {
     loaded = true,
-    path = "/home/srmrburchick/.local/share/nvim/site/pack/packer/start/mason.nvim",
+    path = "C:\\Users\\s.bura\\AppData\\Local\\nvim-data\\site\\pack\\packer\\start\\mason.nvim",
     url = "https://github.com/williamboman/mason.nvim"
   },
   neoqmllsp = {
     loaded = true,
-    path = "/home/srmrburchick/.local/share/nvim/site/pack/packer/start/neoqmllsp",
+    path = "C:\\Users\\s.bura\\AppData\\Local\\nvim-data\\site\\pack\\packer\\start\\neoqmllsp",
     url = "https://github.com/Decodetalkers/neoqmllsp"
   },
   ["nvim-autopairs"] = {
     loaded = true,
-    path = "/home/srmrburchick/.local/share/nvim/site/pack/packer/start/nvim-autopairs",
+    path = "C:\\Users\\s.bura\\AppData\\Local\\nvim-data\\site\\pack\\packer\\start\\nvim-autopairs",
     url = "https://github.com/windwp/nvim-autopairs"
   },
   ["nvim-cmp"] = {
     loaded = true,
-    path = "/home/srmrburchick/.local/share/nvim/site/pack/packer/start/nvim-cmp",
+    path = "C:\\Users\\s.bura\\AppData\\Local\\nvim-data\\site\\pack\\packer\\start\\nvim-cmp",
     url = "https://github.com/hrsh7th/nvim-cmp"
   },
   ["nvim-dap"] = {
     loaded = true,
-    path = "/home/srmrburchick/.local/share/nvim/site/pack/packer/start/nvim-dap",
+    path = "C:\\Users\\s.bura\\AppData\\Local\\nvim-data\\site\\pack\\packer\\start\\nvim-dap",
     url = "https://github.com/mfussenegger/nvim-dap"
   },
   ["nvim-dap-ui"] = {
     loaded = true,
-    path = "/home/srmrburchick/.local/share/nvim/site/pack/packer/start/nvim-dap-ui",
+    path = "C:\\Users\\s.bura\\AppData\\Local\\nvim-data\\site\\pack\\packer\\start\\nvim-dap-ui",
     url = "https://github.com/rcarriga/nvim-dap-ui"
   },
   ["nvim-highlight-colors"] = {
     loaded = true,
-    path = "/home/srmrburchick/.local/share/nvim/site/pack/packer/start/nvim-highlight-colors",
+    path = "C:\\Users\\s.bura\\AppData\\Local\\nvim-data\\site\\pack\\packer\\start\\nvim-highlight-colors",
     url = "https://github.com/brenoprata10/nvim-highlight-colors"
   },
   ["nvim-lspconfig"] = {
     loaded = true,
-    path = "/home/srmrburchick/.local/share/nvim/site/pack/packer/start/nvim-lspconfig",
+    path = "C:\\Users\\s.bura\\AppData\\Local\\nvim-data\\site\\pack\\packer\\start\\nvim-lspconfig",
     url = "https://github.com/neovim/nvim-lspconfig"
   },
   ["nvim-nio"] = {
     loaded = true,
-    path = "/home/srmrburchick/.local/share/nvim/site/pack/packer/start/nvim-nio",
+    path = "C:\\Users\\s.bura\\AppData\\Local\\nvim-data\\site\\pack\\packer\\start\\nvim-nio",
     url = "https://github.com/nvim-neotest/nvim-nio"
   },
   ["nvim-nyctophilia"] = {
     loaded = true,
-    path = "/home/srmrburchick/.local/share/nvim/site/pack/packer/start/nvim-nyctophilia",
+    path = "C:\\Users\\s.bura\\AppData\\Local\\nvim-data\\site\\pack\\packer\\start\\nvim-nyctophilia",
     url = "https://github.com/javiorfo/nvim-nyctophilia"
+  },
+  ["nvim-rgflow.lua"] = {
+    loaded = true,
+    path = "C:\\Users\\s.bura\\AppData\\Local\\nvim-data\\site\\pack\\packer\\start\\nvim-rgflow.lua",
+    url = "https://github.com/mangelozzi/nvim-rgflow.lua"
   },
   ["nvim-soil"] = {
     loaded = true,
-    path = "/home/srmrburchick/.local/share/nvim/site/pack/packer/start/nvim-soil",
+    path = "C:\\Users\\s.bura\\AppData\\Local\\nvim-data\\site\\pack\\packer\\start\\nvim-soil",
     url = "https://github.com/javiorfo/nvim-soil"
   },
   ["nvim-tree.lua"] = {
     loaded = true,
-    path = "/home/srmrburchick/.local/share/nvim/site/pack/packer/start/nvim-tree.lua",
+    path = "C:\\Users\\s.bura\\AppData\\Local\\nvim-data\\site\\pack\\packer\\start\\nvim-tree.lua",
     url = "https://github.com/kyazdani42/nvim-tree.lua"
   },
   ["nvim-treesitter"] = {
     loaded = true,
-    path = "/home/srmrburchick/.local/share/nvim/site/pack/packer/start/nvim-treesitter",
+    path = "C:\\Users\\s.bura\\AppData\\Local\\nvim-data\\site\\pack\\packer\\start\\nvim-treesitter",
     url = "https://github.com/nvim-treesitter/nvim-treesitter"
   },
   ["nvim-web-devicons"] = {
     loaded = true,
-    path = "/home/srmrburchick/.local/share/nvim/site/pack/packer/start/nvim-web-devicons",
+    path = "C:\\Users\\s.bura\\AppData\\Local\\nvim-data\\site\\pack\\packer\\start\\nvim-web-devicons",
     url = "https://github.com/kyazdani42/nvim-web-devicons"
   },
   ["packer.nvim"] = {
     loaded = true,
-    path = "/home/srmrburchick/.local/share/nvim/site/pack/packer/start/packer.nvim",
+    path = "C:\\Users\\s.bura\\AppData\\Local\\nvim-data\\site\\pack\\packer\\start\\packer.nvim",
     url = "https://github.com/wbthomason/packer.nvim"
+  },
+  ["perforce.nvim"] = {
+    loaded = true,
+    path = "C:\\Users\\s.bura\\AppData\\Local\\nvim-data\\site\\pack\\packer\\start\\perforce.nvim",
+    url = "D:\\Tools\\perforce.nvim"
   },
   ["plenary.nvim"] = {
     loaded = true,
-    path = "/home/srmrburchick/.local/share/nvim/site/pack/packer/start/plenary.nvim",
+    path = "C:\\Users\\s.bura\\AppData\\Local\\nvim-data\\site\\pack\\packer\\start\\plenary.nvim",
     url = "https://github.com/nvim-lua/plenary.nvim"
   },
   ["popup.nvim"] = {
     loaded = true,
-    path = "/home/srmrburchick/.local/share/nvim/site/pack/packer/start/popup.nvim",
+    path = "C:\\Users\\s.bura\\AppData\\Local\\nvim-data\\site\\pack\\packer\\start\\popup.nvim",
     url = "https://github.com/nvim-lua/popup.nvim"
   },
   ["qmake-syntax-vim"] = {
     loaded = true,
-    path = "/home/srmrburchick/.local/share/nvim/site/pack/packer/start/qmake-syntax-vim",
+    path = "C:\\Users\\s.bura\\AppData\\Local\\nvim-data\\site\\pack\\packer\\start\\qmake-syntax-vim",
     url = "https://github.com/artoj/qmake-syntax-vim"
   },
   ["spelunker.vim"] = {
     loaded = true,
-    path = "/home/srmrburchick/.local/share/nvim/site/pack/packer/start/spelunker.vim",
+    path = "C:\\Users\\s.bura\\AppData\\Local\\nvim-data\\site\\pack\\packer\\start\\spelunker.vim",
     url = "https://github.com/kamykn/spelunker.vim"
-  },
-  sqlui = {
-    loaded = true,
-    path = "/home/srmrburchick/.local/share/nvim/site/pack/packer/start/sqlui",
-    url = "/home/srmrburchick/Projects/sqlui"
   },
   ["startup.nvim"] = {
     loaded = true,
-    path = "/home/srmrburchick/.local/share/nvim/site/pack/packer/start/startup.nvim",
+    path = "C:\\Users\\s.bura\\AppData\\Local\\nvim-data\\site\\pack\\packer\\start\\startup.nvim",
     url = "https://github.com/startup-nvim/startup.nvim"
   },
   ["telescope-file-browser.nvim"] = {
     loaded = true,
-    path = "/home/srmrburchick/.local/share/nvim/site/pack/packer/start/telescope-file-browser.nvim",
+    path = "C:\\Users\\s.bura\\AppData\\Local\\nvim-data\\site\\pack\\packer\\start\\telescope-file-browser.nvim",
     url = "https://github.com/nvim-telescope/telescope-file-browser.nvim"
   },
   ["telescope-media-files.nvim"] = {
     loaded = true,
-    path = "/home/srmrburchick/.local/share/nvim/site/pack/packer/start/telescope-media-files.nvim",
+    path = "C:\\Users\\s.bura\\AppData\\Local\\nvim-data\\site\\pack\\packer\\start\\telescope-media-files.nvim",
     url = "https://github.com/nvim-telescope/telescope-media-files.nvim"
   },
   ["telescope-project.nvim"] = {
     loaded = true,
-    path = "/home/srmrburchick/.local/share/nvim/site/pack/packer/start/telescope-project.nvim",
+    path = "C:\\Users\\s.bura\\AppData\\Local\\nvim-data\\site\\pack\\packer\\start\\telescope-project.nvim",
     url = "https://github.com/nvim-telescope/telescope-project.nvim"
   },
   ["telescope.nvim"] = {
     loaded = true,
-    path = "/home/srmrburchick/.local/share/nvim/site/pack/packer/start/telescope.nvim",
+    path = "C:\\Users\\s.bura\\AppData\\Local\\nvim-data\\site\\pack\\packer\\start\\telescope.nvim",
     url = "https://github.com/nvim-telescope/telescope.nvim"
   },
   ["true-zen.nvim"] = {
     loaded = true,
-    path = "/home/srmrburchick/.local/share/nvim/site/pack/packer/start/true-zen.nvim",
+    path = "C:\\Users\\s.bura\\AppData\\Local\\nvim-data\\site\\pack\\packer\\start\\true-zen.nvim",
     url = "https://github.com/Pocco81/true-zen.nvim"
   },
   ["vim-devicons"] = {
     loaded = true,
-    path = "/home/srmrburchick/.local/share/nvim/site/pack/packer/start/vim-devicons",
+    path = "C:\\Users\\s.bura\\AppData\\Local\\nvim-data\\site\\pack\\packer\\start\\vim-devicons",
     url = "https://github.com/ryanoasis/vim-devicons"
   },
   ["vim-qml"] = {
     loaded = true,
-    path = "/home/srmrburchick/.local/share/nvim/site/pack/packer/start/vim-qml",
+    path = "C:\\Users\\s.bura\\AppData\\Local\\nvim-data\\site\\pack\\packer\\start\\vim-qml",
     url = "https://github.com/peterhoeg/vim-qml"
   }
 }

@@ -109,7 +109,7 @@ packer.startup(function(use)
     -- Optional for puml syntax highlighting:
     use 'javiorfo/nvim-nyctophilia'
     -- use 'SrMrBurchick/perforce.nvim'
-    use '/home/srmrburchick/Projects/sqlui'
+    use 'D:\\Tools\\perforce.nvim'
     use({
         "Pocco81/true-zen.nvim",
     })
