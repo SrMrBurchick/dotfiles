@@ -12,65 +12,79 @@ import "root:./Configs"
 RowLayout {
     id: root
 
-    spacing: 8
+    spacing: Config.sizes.baseSpacing * 2
 
     // Dynamically computed from the actual content instead of a hardcoded
     // constant, so the Popup (AppletWindow) always gets a correct hit-region
     // matching what's rendered, regardless of how the content grows/shrinks.
-    //implicitWidth: userInfo.implicitWidth + middle.implicitWidth + left.implicitWidth + spacing * 2 + 12
-    //implicitHeight: Math.max(userInfo.implicitHeight, middle.implicitHeight, left.implicitHeight) + 12
-    //implicitWidth: 900
-    //implicitHeight: 900
 
+    // Integrated into the Dashboard surface rather than boxed in its own
+    // card — the outer AppletWindow background already provides the frame.
     Module {
         id: userInfo
 
-        Layout.fillWidth: true
+        drawBorder: false
+        backgroundOpacity: 0.0
+
+        Layout.preferredWidth: 170
         Layout.fillHeight: true
 
         contentItem: UserInfo {}
     }
 
+    Rectangle {
+        Layout.preferredWidth: 1
+        Layout.fillHeight: true
+        Layout.topMargin: 14
+        Layout.bottomMargin: 14
+
+        color: Config.colors.purpleDark
+        opacity: 0.4
+    }
+
     ColumnLayout {
         id: middle
-        Layout.fillWidth: true
         Layout.fillHeight: true
 
+        spacing: Config.sizes.baseSpacing * 2
+
+        // A "major card" — clearly present, but not competing with the
+        // MusicPlayer for visual attention.
         Module {
-            Layout.preferredWidth: 280
+            radius: Config.sizes.radiusLarge
+
+            Layout.preferredWidth: 260
             Layout.fillHeight: true
 
             contentItem: Calendar {}
         }
 
+        // A small utility row rather than another full card.
         Module {
-            Layout.preferredWidth: 280
-            Layout.fillHeight: true
+            drawBorder: false
+            backgroundOpacity: 0.35
+            radius: Config.sizes.radiusSmall
+
+            Layout.preferredWidth: 260
+            Layout.preferredHeight: 56
 
             contentItem: SystemControll {}
         }
-
     }
 
-    ColumnLayout {
-        id: left
-        Layout.fillWidth: true
+    // The strongest visual element of the Dashboard.
+    Module {
+        id: musicModule
+
+        radius: Config.sizes.radiusLarge
+        backgroundOpacity: 1.0
+
+        idleBackgroundColor: Config.colors.surface
+        hoverBorderColor: Config.colors.pink
+
+        Layout.preferredWidth: 300
         Layout.fillHeight: true
 
-
-        Module {
-            Layout.preferredWidth: 280
-            Layout.fillHeight: true
-            contentItem: MusicPlayer {}
-        }
-    }
-
-    Component.onCompleted: {
-        console.log(
-            "Created Dashboard: w =",
-            root.width,
-            "h =",
-            root.height
-        )
+        contentItem: MusicPlayer {}
     }
 }

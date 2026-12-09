@@ -29,6 +29,7 @@ ColumnLayout {
         color: Config.colors.foreground
 
         font.bold: true
+        font.pixelSize: Config.font.size.larger
 
         animationDuration: 5000
         pauseDuration: 1200
@@ -41,19 +42,18 @@ ColumnLayout {
 
         horizontalAlignment: Text.AlignHCenter
 
-        color: Config.colors.textMuted
+        color: Config.colors.lavender
+        font.bold: false
+        font.pixelSize: Config.font.size.normal
 
         elide: Text.ElideRight
     }
-
     Item {
         id: coverContainer
-
         Layout.fillWidth: true
         Layout.fillHeight: true
 
         property url currentArtUrl: ""
-
         function updateArt() {
             const url = Players.active?.trackArtUrl ?? ""
 
@@ -73,37 +73,126 @@ ColumnLayout {
             updateArt()
         }
 
-        ClippingRectangle {
+        Item {
+            id: vinyl
+
             anchors.centerIn: parent
 
-            width: 140
-            height: 140
+            width: 160
+            height: 160
 
-            radius: 16
-            color: Config.colors.surfaceAlt
+            transformOrigin: Item.Center
 
+            // Vinyl itself
             Image {
-                id: cover
-
                 anchors.fill: parent
 
-                source: coverContainer.currentArtUrl
-                fillMode: Image.PreserveAspectCrop
+                source: "root:./Resources/vinyl.png"
 
-                asynchronous: true
-                cache: true
+                fillMode: Image.PreserveAspectFit
+                smooth: true
+                mipmap: true
+            }
 
-                onStatusChanged: {
-                    console.log(
-                        "Cover status:",
-                        status,
-                        "source:",
-                        source
-                    )
+            // Album artwork in the center
+            ClippingRectangle {
+                anchors.centerIn: parent
+
+                width: 78
+                height: 78
+
+                radius: width / 2
+
+                color: Config.colors.surfaceAlt
+
+                Image {
+                    anchors.fill: parent
+
+                    source: coverContainer.currentArtUrl
+                    //source: Players.active?.trackArtUrl ?? ""
+
+                    fillMode: Image.PreserveAspectCrop
+                    asynchronous: true
+                    cache: true
+                    smooth: true
+                    mipmap: true
                 }
+            }
+
+            // Center spindle hole
+            Rectangle {
+                anchors.centerIn: parent
+
+                width: 7
+                height: 7
+
+                radius: width / 2
+
+                color: Config.colors.background
+            }
+
+            RotationAnimation on rotation {
+                id: vinylRotation
+
+                from: 0
+                to: 360
+
+                duration: 8000
+                loops: Animation.Infinite
+
+                running: Players.active?.isPlaying ?? false
             }
         }
     }
+    //Item {
+    //    id: coverContainer
+    //
+    //    Layout.fillWidth: true
+    //    Layout.fillHeight: true
+    //
+    //    property url currentArtUrl: ""
+    //
+    //    function updateArt() {
+    //        const url = Players.active?.trackArtUrl ?? ""
+    //
+    //        if (url !== "")
+    //            currentArtUrl = url
+    //    }
+    //
+    //    Connections {
+    //        target: Players.active
+    //
+    //        function onTrackArtUrlChanged() {
+    //            coverContainer.updateArt()
+    //        }
+    //    }
+    //
+    //    Component.onCompleted: {
+    //        updateArt()
+    //    }
+    //
+    //    ClippingRectangle {
+    //        anchors.centerIn: parent
+    //
+    //        width: 150
+    //        height: 150
+    //
+    //        radius: 18
+    //        color: Config.colors.surfaceAlt
+    //
+    //        Image {
+    //            id: cover
+    //
+    //            anchors.fill: parent
+    //
+    //            source: coverContainer.currentArtUrl
+    //            fillMode: Image.PreserveAspectCrop
+    //
+    //            asynchronous: true
+    //            cache: true
+    //        }
+    //    }
+    //}
 
     RowLayout {
         Layout.alignment: Qt.AlignHCenter
@@ -119,6 +208,8 @@ ColumnLayout {
         }
 
         ControlButton {
+            primary: true
+
             text: Players.active?.isPlaying ? "" : ""
 
             onButtonClicked: {

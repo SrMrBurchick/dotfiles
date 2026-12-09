@@ -1,15 +1,17 @@
 #!/bin/sh
 
-# load $WALLPAPER_IMAGE environment variable
-BACKGROUND_IMAGE=~/Wallpapers/5927911.gif
+BACKGROUND_IMAGE=~/images/wallpaper_.png
 
-function load_wp(){
-    swww img -t any --transition-bezier 0.0,0.0,1.0,1.0 --transition-duration .8 --transition-step 255 --transition-fps 60 $BACKGROUND_IMAGE
+load_wp(){
+    monitors=$(awww query | grep -oP '(?<=: )[^:]+(?=:)')
+    for monitor in $monitors; do
+        awww img -t any --transition-bezier 0.0,0.0,1.0,1.0 --transition-duration .8 --transition-step 255 --transition-fps 60 -o "$monitor" "$BACKGROUND_IMAGE"
+    done
 }
 
 #perform cleanup and exit
-if ! swww query; then
-    swww init
+if ! awww query; then
+   awww-daemon &
 fi
 
 load_wp

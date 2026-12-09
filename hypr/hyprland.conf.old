@@ -1,8 +1,8 @@
-# See https://wiki.hyprland.org/Configuring/Monitors/
-# monitor= DP-1,1280x1024,auto,1
-monitor = DP-1,2560x1440@144, 1280x0, 1
-monitor= DP-2,1280x1024, 0x0, 1
-# monitor = HDMI-A-1,1920x1080@60,auto,1
+# # See https://wiki.hyprland.org/Configuring/Monitors/
+monitor = DP-4,1920x1080@60, 0x0, 1
+monitor = DP-1,2560x1440@144,1920x0,1
+monitor = HDMI-A-1,1024x768@60,4480x0,1
+# monitor = HDMI-A-1,1920x1080@60,0x0,1
 
 # exec-once = ~/.config/hypr/scripts/xdg-portal-hyprland
 exec-once = dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP
@@ -11,16 +11,21 @@ exec-once = /usr/lib/polkit-kde-authentication-agent-1
 
 # exec "systemctl --user import-environment"
 
-# exec-once = swww init
+exec-once = ~/.config/hypr/scripts/wallpaper
 # exec-once = ~/.config/waybar/scripts/launch_waybar.sh
 exec-once = wl-paste --watch cliphist store
 # exec-once = rog-control-center
 # exec-once = ibus-daemon -d -x
 # exec-once = fcitx5
-exec-once = xrandr --output DP-2 --primary
+exec-once = xrandr --output DP-1 --primary
 exec-once = quickshell
 exec-once = systemctl --user enable --now hyprpaper.service
+exec-once = swww-daemon
 
+workspace = 1, monitor:DP-4, persistent:true
+workspace = 2, monitor:DP-1, persistent:true
+workspace = 3, monitor:HDMI-A-1, persistent:true
+exec-once = hyprctl dispatch workspace 1
 input {
     # kb_layout = us
     kb_layout = us, ua
@@ -83,7 +88,6 @@ animations {
 
 dwindle {
     # See https://wiki.hyprland.org/Configuring/Dwindle-Layout/ for more
-    pseudotile = yes # master switch for pseudotiling. Enabling is bound to mainMod + P in the keybinds section below
     preserve_split = yes # you probably want this
 }
 
@@ -94,7 +98,7 @@ master {
 
 gestures {
     # See https://wiki.hyprland.org/Configuring/Variables/ for more
-    workspace_swipe = off
+    # workspace_swipe = off
 }
 
 # Example per-device config
@@ -116,7 +120,6 @@ bind = $mainMod, V, togglefloating,
 bind = $mainMod, F, fullscreen,
 bind = $mainMod, TAB, exec, wofi --show drun
 bind = $mainMod, P, pseudo, # dwindle
-bind = $mainMod, J, togglesplit, # dwindle
 bind = $mainMod, R, exec, hyprctl reload
 
 bind = $mainMod, l, exec, hyprlock
@@ -166,34 +169,25 @@ bind=,XF86MonBrightnessDown,exec,~/.config/hypr/scripts/screen_tools.py down &
 bind=,XF86AudioRaiseVolume,exec,~/.config/hypr/scripts/mediactl.py up &
 bind=,XF86AudioLowerVolume,exec,~/.config/hypr/scripts/mediactl.py down &
 bind=,XF86AudioMute,exec,~/.config/hypr/scripts/mediactl.py mute &
-bind=,Print,exec,~/.config/hypr/scripts/serhoblast copy &
-bind=$mainMod,Print,exec,~/.config/hypr/scripts/serhoblast copy area &
+bind= SUPER_SHIFT,S,exec,~/.config/hypr/scripts/serhoblast copy &
 bind=,XF86AudioPlay,exec,~/.config/hypr/scripts/mediactl.py toggle &
 bind=,XF86AudioPrev,exec,~/.config/hypr/scripts/mediactl.py prev &
 bind=,XF86AudioNext,exec,~/.config/hypr/scripts/mediactl.py next &
 bind=ALT_R, Print, exec, cliphist list | wofi --dmenu | cliphist decode | wl-copy
 bind=$mainMod SHIFT,Y,pin
-bind=$mainMod,GRAVE, exec, ~/.config/hypr/scripts/hdrop.sh -f kitty
 
-# windowrule=float,^(zenity)$
-# windowrule=float,^(firefox)$
-# windowrule=float,^(UnrealEditor)$
-# windowrule=windowdance,^(UnrealEditor)$
-# windowrule=opacity 0.6 override 0.6 override,^(fcitx)$
+# Dropdown kitty
+windowrule = float on, match:class kitty_drop
+windowrule = move 20 50, match:class kitty_drop
+windowrule = size 100% 35%, match:class kitty_drop
 
-# windowrulev2 = opacity 0.0 override 0.0 override,class:^(xwaylandvideobridge)$
-# windowrulev2 = noanim,class:^(xwaylandvideobridge)$
-# windowrulev2 = nofocus,class:^(xwaylandvideobridge)$
-# windowrulev2 = noinitialfocus,class:^(xwaylandvideobridge)$
-# windowrule=nofocus,^(Ibus-ui-gtk3)$
+bind = $mainMod, GRAVE, exec, hyprdrop kitty --identifier=kitty_drop --args="--class kitty_drop --title kitty_drop"
+#
+# windowrulev2 = opacity 0.0 override, class:^(xwaylandvideobridge)$
+# windowrulev2 = noanim, class:^(xwaylandvideobridge)$
+# windowrulev2 = noinitialfocus, class:^(xwaylandvideobridge)$
+# windowrulev2 = maxsize 1 1, class:^(xwaylandvideobridge)$
+# windowrulev2 = noblur, class:^(xwaylandvideobridge)$
+# windowrulev2 = nofocus, class:^(xwaylandvideobridge)$
 
-windowrulev2 = opacity 0.0 override, class:^(xwaylandvideobridge)$
-windowrulev2 = noanim, class:^(xwaylandvideobridge)$
-windowrulev2 = noinitialfocus, class:^(xwaylandvideobridge)$
-windowrulev2 = maxsize 1 1, class:^(xwaylandvideobridge)$
-windowrulev2 = noblur, class:^(xwaylandvideobridge)$
-windowrulev2 = nofocus, class:^(xwaylandvideobridge)$
-# windowrulev2 = opacity 1 override 0.5 override, class:^(kitty)$
-# windowrulev2 = animation slidefade, class:^(kitty)$
-# windowrulev2 = noborder, class:^(kitty)$
-# windowrule = lock,^(reminna)$
+workspace = "hyprdrop"

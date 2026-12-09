@@ -104,7 +104,7 @@ packer.startup(function(use)
         'startup-nvim/startup.nvim',
         requires = { 'nvim-telescope/telescope.nvim', 'nvim-lua/plenary.nvim' },
     }
-    use '~/Projects/buffer_highlight.nvim'
+    -- use '~/Projects/buffer_highlight.nvim'
     use 'javiorfo/nvim-soil'
     -- Optional for puml syntax highlighting:
     use 'javiorfo/nvim-nyctophilia'

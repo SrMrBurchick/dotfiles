@@ -28,7 +28,7 @@ Popup {
 
     background: Rectangle {
         color: Config.colors.backgroundAlt
-        radius: Config.sizes.moduleRadius + 4
+        radius: Config.sizes.radiusOuter
 
         border.width: 1
         border.color: Config.colors.purpleDark

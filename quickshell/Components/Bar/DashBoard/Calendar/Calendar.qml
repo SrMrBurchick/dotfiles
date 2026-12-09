@@ -5,7 +5,6 @@ import Quickshell
 import Quickshell.Io
 
 import "root:./Components/Base/"
-import "root:./Components/Bar/Dashboard/Calendar"
 import "root:./Configs"
 
 ColumnLayout {
@@ -15,6 +14,33 @@ ColumnLayout {
 
     SystemClock {
         id: clock
+    }
+
+    RowLayout {
+        Layout.fillWidth: true
+        Layout.bottomMargin: 2
+
+        BaseText {
+            text: Qt.formatDate(clock.date, "MMMM")
+
+            color: Config.colors.cream
+            font.family: Config.font.family.sans
+            font.bold: true
+            font.pixelSize: Config.font.size.larger
+        }
+
+        Item {
+            Layout.fillWidth: true
+        }
+
+        BaseText {
+            text: Qt.formatDate(clock.date, "yyyy")
+
+            color: Config.colors.textMuted
+            font.family: Config.font.family.sans
+            font.bold: false
+            font.pixelSize: Config.font.size.normal
+        }
     }
 
     DayOfWeekRow {

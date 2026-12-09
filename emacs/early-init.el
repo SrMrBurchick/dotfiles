@@ -1,4 +1,7 @@
 ;;; early-init.el --- Early startup -*- lexical-binding: t; -*-
+(add-to-list 'warning-suppress-types
+             '(files missing-lexbind-cookie))
+
 (setq package-enable-at-startup nil
       gc-cons-threshold (* 128 1024 1024)
       frame-inhibit-implied-resize t)

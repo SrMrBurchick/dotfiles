@@ -47,5 +47,6 @@ if test -f $LOCAL_CONFIG
 end
 
 source "$HOME/.cargo/env.fish"
+set -x PATH $HOME/.npm-global/bin $PATH
 
 starship init fish | source

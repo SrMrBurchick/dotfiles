@@ -10,13 +10,24 @@ Control {
 
     property bool isHovered: false
 
+    // Presentation overrides — let callers dial an individual Module's
+    // visual weight up or down instead of every Module looking identical.
+    property bool drawBorder: true
+    property real backgroundOpacity: Config.anim.appearance.baseOpacity
+    property int radius: Config.sizes.moduleRadius
+
+    property color idleBackgroundColor: Config.colors.moduleUnHoveredBG
+    property color hoverBackgroundColor: Config.colors.moduleHoveredBG
+    property color idleBorderColor: Config.colors.purpleDark
+    property color hoverBorderColor: Config.colors.lavender
+
     property color bgColor: isHovered
-        ? Config.colors.moduleHoveredBG
-        : Config.colors.moduleUnHoveredBG
+        ? hoverBackgroundColor
+        : idleBackgroundColor
 
     property color borderColor: isHovered
-        ? Config.colors.lavender
-        : Config.colors.purpleDark
+        ? hoverBorderColor
+        : idleBorderColor
 
     leftPadding: Config.sizes.defaultPadding + 3
     rightPadding: Config.sizes.defaultPadding + 3
@@ -49,11 +60,11 @@ Control {
     background: Rectangle {
         color: root.bgColor
 
-        opacity: Config.anim.appearance.baseOpacity
+        opacity: root.backgroundOpacity
 
-        radius: Config.sizes.moduleRadius
+        radius: root.radius
 
-        border.width: 1
+        border.width: root.drawBorder ? 1 : 0
         border.color: root.borderColor
     }
 

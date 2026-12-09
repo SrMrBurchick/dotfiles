@@ -49,8 +49,8 @@ local function save_profiles(threshold)
 end
 
 time([[Luarocks path setup]], true)
-local package_path_str = "/home/srmrburchick/.cache/nvim/packer_hererocks/2.1.1787165859/share/lua/5.1/?.lua;/home/srmrburchick/.cache/nvim/packer_hererocks/2.1.1787165859/share/lua/5.1/?/init.lua;/home/srmrburchick/.cache/nvim/packer_hererocks/2.1.1787165859/lib/luarocks/rocks-5.1/?.lua;/home/srmrburchick/.cache/nvim/packer_hererocks/2.1.1787165859/lib/luarocks/rocks-5.1/?/init.lua"
-local install_cpath_pattern = "/home/srmrburchick/.cache/nvim/packer_hererocks/2.1.1787165859/lib/lua/5.1/?.so"
+local package_path_str = "/home/srmrburchick/.cache/nvim/packer_hererocks/2.1.1788856981/share/lua/5.1/?.lua;/home/srmrburchick/.cache/nvim/packer_hererocks/2.1.1788856981/share/lua/5.1/?/init.lua;/home/srmrburchick/.cache/nvim/packer_hererocks/2.1.1788856981/lib/luarocks/rocks-5.1/?.lua;/home/srmrburchick/.cache/nvim/packer_hererocks/2.1.1788856981/lib/luarocks/rocks-5.1/?/init.lua"
+local install_cpath_pattern = "/home/srmrburchick/.cache/nvim/packer_hererocks/2.1.1788856981/lib/lua/5.1/?.so"
 if not string.find(package.path, package_path_str, 1, true) then
   package.path = package.path .. ';' .. package_path_str
 end
@@ -83,11 +83,6 @@ _G.packer_plugins = {
     loaded = true,
     path = "/home/srmrburchick/.local/share/nvim/site/pack/packer/start/awesome-vim-colorschemes",
     url = "https://github.com/rafi/awesome-vim-colorschemes"
-  },
-  ["buffer_highlight.nvim"] = {
-    loaded = true,
-    path = "/home/srmrburchick/.local/share/nvim/site/pack/packer/start/buffer_highlight.nvim",
-    url = "/home/srmrburchick/Projects/buffer_highlight.nvim"
   },
   ["cmp-buffer"] = {
     loaded = true,

@@ -9,8 +9,8 @@ Module {
     contentItem: BaseText {
         verticalAlignment: Text.AlignVCenter
         horizontalAlignment: Text.AlignHCenter
-        text: HyprlandSocket.currentKbLayout
-        //Layout.alignment: Qt.AlignVCenter
+        text: IBus.japaneseActive
+            ? "日本語"
+            : HyprlandSocket.currentKbLayout
     }
 }
-

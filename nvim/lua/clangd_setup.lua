@@ -40,9 +40,20 @@ function M.root_dir(bufnr, on_dir)
             if project then finish(dir); return end
             if database and not fallback then fallback = dir end
             if p4 then finish(dir); return end
-            local parent = vim.fs.dirname(dir)
-            if not parent or parent == dir then finish(fallback); return end
-            visit(parent, depth + 1)
+            -- Check conventional CMake build directory without recursively scanning it.
+            vim.uv.fs_stat(dir .. '/build/compile_commands.json', function(_, stat)
+                if stat and stat.type == 'file' and not fallback then
+                    fallback = dir
+                end
+
+                local parent = vim.fs.dirname(dir)
+                if not parent or parent == dir then
+                    finish(fallback)
+                    return
+                end
+
+                visit(parent, depth + 1)
+            end)
         end)
     end
     visit(vim.fs.dirname(filename), 1)
@@ -52,8 +63,12 @@ function M.set_hints(bufnr, enabled)
     bufnr = bufnr or vim.api.nvim_get_current_buf()
     if not vim.api.nvim_buf_is_valid(bufnr) then return end
     local ft = vim.bo[bufnr].filetype
-    if ft ~= 'c' and ft ~= 'cpp' then return end
-    vim.b[bufnr].clangd_inlay_hints = enabled
+    if ft ~= 'c' and ft ~= 'cpp' and ft ~= 'rust' then return end
+    vim.b[bufnr].lsp_inlay_hints = enabled
+    if ft == 'c' or ft == 'cpp' then
+        -- Retain the audited clangd buffer flag for compatibility.
+        vim.b[bufnr].clangd_inlay_hints = enabled
+    end
     vim.lsp.inlay_hint.enable(enabled, { bufnr = bufnr })
 end
 
@@ -80,18 +95,25 @@ function M.setup()
             '--log=error', '--function-arg-placeholders=true',
         },
         filetypes = { 'c', 'cpp' },
-        root_markers = { 'compile_commands.json', '.p4config', '.p4ignore.txt' },
+        root_markers = { 'compile_commands.json', '.p4config', '.p4ignore.txt', 'build' },
         root_dir = M.root_dir, -- also recognizes *.uproject, without recursive globbing
         workspace_required = true,
         capabilities = capabilities,
         before_init = function(params, config)
-            -- One stat per client, not per edit. Do not read/parse the huge JSON in Lua.
-            -- Pin a project-root UBT database for sibling Engine files as well.
-            if vim.uv.fs_stat(config.root_dir .. '/compile_commands.json') then
-                params.initializationOptions = params.initializationOptions or {}
-                params.initializationOptions.compilationDatabasePath = config.root_dir
+            local root = config.root_dir
+            local database_dir = nil
+
+            if vim.uv.fs_stat(root .. '/compile_commands.json') then
+                database_dir = root
+            elseif vim.uv.fs_stat(root .. '/build/compile_commands.json') then
+                database_dir = root .. '/build'
             end
-            -- Drop lspconfig's legacy offsetEncoding extension; use LSP 3.17 negotiation.
+
+            if database_dir then
+                params.initializationOptions = params.initializationOptions or {}
+                params.initializationOptions.compilationDatabasePath = database_dir
+            end
+
             params.capabilities.offsetEncoding = nil
             params.capabilities.textDocument.semanticTokens = nil
         end,
@@ -106,7 +128,14 @@ function M.setup()
             vim.keymap.set('n', 'gd', vim.lsp.buf.definition, opts)
             vim.keymap.set('n', 'gi', vim.lsp.buf.implementation, opts)
             vim.keymap.set('n', '<C-k>', vim.lsp.buf.signature_help, opts)
-            vim.keymap.set('n', 'ca', vim.lsp.buf.code_action, opts)
+            vim.keymap.set({ 'n', 'v' }, 'ca', function()
+                vim.lsp.buf.code_action()
+            end, {
+                    buffer = bufnr,
+                    silent = true,
+                    desc = 'LSP Code Actions',
+                })
+            -- vim.keymap.set('n', 'ca', vim.lsp.buf.code_action, opts)
             -- Preserve the existing quiet policy without enabling disabled diagnostics.
             vim.diagnostic.config({ virtual_text = false, update_in_insert = false },
                 vim.lsp.diagnostic.get_namespace(client.id))

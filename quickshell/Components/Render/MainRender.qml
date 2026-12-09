@@ -59,22 +59,22 @@ Variants {
                     intersection: Intersection.Subtract
                 }
             }
-            Item {
-                id: debugRegions
-
-                Repeater {
-                    model: popups
-                    Rectangle {
-                        x: modelData.x
-                        y: modelData.y
-                        width: modelData.width
-                        height: modelData.height
-                        color: "#33FF0000"
-                        border.color: "#FF0000"
-                        border.width: 2
-                    }
-                }
-            }
+            //Item {
+            //    id: debugRegions
+            //
+            //    Repeater {
+            //        model: popups
+            //        Rectangle {
+            //            x: modelData.x
+            //            y: modelData.y
+            //            width: modelData.width
+            //            height: modelData.height
+            //            color: "#33FF0000"
+            //            border.color: "#FF0000"
+            //            border.width: 2
+            //        }
+            //    }
+            //}
 
             anchors.top: true
             anchors.bottom: true

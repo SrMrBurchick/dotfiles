@@ -13,6 +13,8 @@ QtObject {
     property Font font: Font {}
     property Anim anim: Anim {}
 
+    readonly property string preferredKeyboardName: "compx-2.4g-wireless-receiver"
+
     component Colors: QtObject {
         // ─────────────────────────────────────────────
         // Base
@@ -117,6 +119,16 @@ QtObject {
 
         readonly property int baseSpacing: 5
         readonly property int baseExclusion: 10
+
+        // ─────────────────────────────────────────────
+        // Radius hierarchy
+        // Avoid repeating the exact same radius on every
+        // surface — use these instead of hardcoding.
+        // ─────────────────────────────────────────────
+
+        readonly property int radiusOuter: 16
+        readonly property int radiusLarge: 12
+        readonly property int radiusSmall: 8
 
     }
 

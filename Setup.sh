@@ -1,3 +1,12 @@
+# Link configs
+echo "Link configs"
+ln -s "$PWD/hypr" "$HOME/.config/hypr"
+ln -s "$PWD/fish" "$HOME/.config/fish"
+ln -s "$PWD/wofi" "$HOME/.config/wofi"
+ln -s "$PWD/kitty" "$HOME/.config/kitty"
+ln -s "$PWD/nvim" "$HOME/.config/nvim"
+ln -s "$PWD/ags" "$HOME/.config/ags"
+
 # Install packages
 echo "Installing packages"
 sudo pacman -S hyprland lightdm kitty fish waybar wofi firefox swww secrets nautilus hyprlock pavucontrol wl-clipboard cliphist pamixer
@@ -19,15 +28,8 @@ git clone --depth 1 https://github.com/wbthomason/packer.nvim\
 echo "YaY setup"
 git clone https://aur.archlinux.org/yay.git && cd yay && makepkg -si
 
-# Link configs
-echo "Link configs"
-ln -s "$PWD/hypr" "$HOME/.config/hypr"
-# ln -s "$PWD/waybar" "$HOME/.config/waybar"
-ln -s "$PWD/fish" "$HOME/.config/fish"
-ln -s "$PWD/wofi" "$HOME/.config/wofi"
-ln -s "$PWD/kitty" "$HOME/.config/kitty"
-ln -s "$PWD/nvim" "$HOME/.config/nvim"
-
+yay -S libastal-io-git libastal-git
+yay -S aylurs-gtk-shell-git
 
 # Dark themes
 echo "Setup GTK theme"

@@ -1,0 +1,58 @@
+;;; my-theme.el --- Cyberdream-inspired theme and Treemacs face definitions. -*- lexical-binding: t; -*-
+
+;; Cyberdream-inspired theme
+(deftheme config-cyberdream "Cyberdream-inspired dark theme.")
+(let ((bg "#16181a") (bg-alt "#1e2124") (fg "#ffffff")
+                     (grey "#7b8496") (blue "#5ea1ff") (green "#5eff6c")
+                     (cyan "#5ef1ff") (red "#ff6e5e") (yellow "#f1ff5e")
+                     (magenta "#ff5ef1") (orange "#ffbd5e") (purple "#bd5eff"))
+  (custom-theme-set-faces
+    'config-cyberdream
+    `(default ((t (:background ,bg :foreground ,fg))))
+    `(cursor ((t (:background ,cyan))))
+    `(fringe ((t (:background ,bg :foreground ,grey))))
+	`(region ((t (:background "#405675"
+				:foreground "#ffffff"
+				:extend nil))))
+    `(highlight ((t (:background ,bg-alt))))
+    `(hl-line ((t (:background ,bg-alt))))
+    `(minibuffer-prompt ((t (:foreground ,cyan :weight bold))))
+    `(mode-line ((t (:background ,bg-alt :foreground ,fg :box nil))))
+    `(mode-line-inactive ((t (:background ,bg :foreground ,grey :box nil))))
+    `(header-line ((t (:background ,bg-alt :foreground ,fg :box nil))))
+    `(breadcrumb-face ((t (:foreground ,purple))))
+    `(breadcrumb-imenu-crumbs-face ((t (:foreground ,yellow))))
+    `(breadcrumb-imenu-leaf-face ((t (:foreground ,blue :weight semi-bold))))
+    `(line-number ((t (:background ,bg :foreground ,grey))))
+    `(line-number-current-line ((t (:background ,bg-alt :foreground ,fg :weight bold))))
+   ;; Treemacs: a slightly deeper background and muted Cyberdream colors.
+   `(treemacs-window-background-face ((t (:background "#14171b"))))
+   `(treemacs-hl-line-face ((t (:background "#293345" :extend t))))
+   `(treemacs-root-face ((t (:foreground ,purple :weight bold :height 1.08))))
+   `(treemacs-directory-face ((t (:foreground ,blue :weight semi-bold))))
+   `(treemacs-directory-collapsed-face ((t (:foreground ,blue))))
+   `(treemacs-file-face ((t (:foreground "#d1d7e0"))))
+   `(treemacs-git-unmodified-face ((t (:foreground "#d1d7e0"))))
+   `(treemacs-git-modified-face ((t (:foreground ,orange))))
+   `(treemacs-git-added-face ((t (:foreground ,green))))
+   `(treemacs-git-untracked-face ((t (:foreground ,green))))
+   `(treemacs-git-renamed-face ((t (:foreground ,cyan))))
+   `(treemacs-git-ignored-face ((t (:foreground "#636c7d"))))
+   `(treemacs-git-conflict-face ((t (:foreground ,red :weight bold))))
+    `(font-lock-builtin-face ((t (:foreground ,cyan))))
+    `(font-lock-comment-face ((t (:foreground ,grey :slant italic))))
+    `(font-lock-constant-face ((t (:foreground ,purple))))
+    `(font-lock-function-name-face ((t (:foreground ,blue))))
+    `(font-lock-keyword-face ((t (:foreground ,magenta :weight bold))))
+    `(font-lock-string-face ((t (:foreground ,green))))
+    `(font-lock-type-face ((t (:foreground ,yellow))))
+    `(font-lock-variable-name-face ((t (:foreground ,fg))))
+    `(font-lock-warning-face ((t (:foreground ,red :weight bold))))
+    `(error ((t (:foreground ,red :weight bold))))
+    `(warning ((t (:foreground ,orange :weight bold))))
+    `(success ((t (:foreground ,green :weight bold))))))
+(provide-theme 'config-cyberdream)
+(enable-theme 'config-cyberdream)
+
+(provide 'my-theme)
+;;; my-theme.el ends here

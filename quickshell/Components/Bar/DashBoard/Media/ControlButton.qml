@@ -19,10 +19,14 @@ Item {
     property bool hovered: false
     property bool active: false
 
+    // The center Play/Pause button is slightly larger and more prominent
+    // than Previous/Next.
+    property bool primary: false
+
     signal buttonClicked()
 
-    implicitWidth: 36
-    implicitHeight: 36
+    implicitWidth: root.primary ? 44 : 34
+    implicitHeight: root.primary ? 44 : 34
 
     Rectangle {
         id: background
@@ -33,32 +37,24 @@ Item {
 
         color: root.hovered
             ? Config.colors.surfaceAlt
-            : Config.colors.backgroundAlt
+            : "transparent"
 
-        border.width: 1
+        border.width: root.hovered ? 1 : 0
 
-        border.color: root.hovered
-            ? Config.colors.lavender
-            : Config.colors.purpleDark
+        border.color: Config.colors.lavender
 
-        scale: root.hovered ? 1.12 : 1.0
+        scale: root.hovered ? 1.1 : 1.0
 
         Behavior on scale {
             NumberAnimation {
-                duration: Config.anim.appearance.baseAnimationTime
+                duration: 150
                 easing.type: Easing.OutCubic
             }
         }
 
         Behavior on color {
             ColorAnimation {
-                duration: Config.anim.appearance.baseAnimationTime
-            }
-        }
-
-        Behavior on border.color {
-            ColorAnimation {
-                duration: Config.anim.appearance.baseAnimationTime
+                duration: 150
             }
         }
 
@@ -67,7 +63,7 @@ Item {
 
             text: root.text
 
-            font.pixelSize: 16
+            font.pixelSize: root.primary ? 20 : 15
             font.bold: true
 
             color: root.hovered
@@ -76,7 +72,7 @@ Item {
 
             Behavior on color {
                 ColorAnimation {
-                    duration: Config.anim.appearance.baseAnimationTime
+                    duration: 150
                 }
             }
         }

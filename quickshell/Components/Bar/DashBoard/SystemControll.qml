@@ -35,6 +35,20 @@ RowLayout {
         Layout.fillHeight: true
         Layout.alignment: Qt.AlignHCenter | Qt.AlignVCenter
 
+        icon: "󰤁"
+        tooltip: "Hibernate"
+        accentColor: Config.colors.error
+
+        onConfirmed: {
+            hibernate.running = true
+        }
+    }
+
+    ControlButton {
+        Layout.preferredWidth: 40
+        Layout.fillHeight: true
+        Layout.alignment: Qt.AlignHCenter | Qt.AlignVCenter
+
         icon: "󰜉"
         tooltip: "Reboot"
         accentColor: Config.colors.warning
@@ -61,6 +75,11 @@ RowLayout {
     Process {
         id: powerOff
         command: ["systemctl", "poweroff"]
+    }
+
+    Process {
+        id: hibernate
+        command: ["systemctl", "hibernate"]
     }
 
     Process {

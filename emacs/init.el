@@ -1,29 +1,42 @@
-;;; init.el --- Minimal Windows Unreal configuration -*- lexical-binding: t; -*-
-(when (< emacs-major-version 30) (error "This configuration requires Emacs 30+"))
-(add-to-list 'load-path (expand-file-name "lisp" user-emacs-directory))
+;;; init.el --- Modular Unreal/C++ Emacs config -*- lexical-binding: t; -*-
+
+;; 1. Initialize the package manager first, as in the original init.el.
 (require 'package)
-(setq package-archives '(("gnu" . "https://elpa.gnu.org/packages/")
-                         ("nongnu" . "https://elpa.nongnu.org/nongnu/")
-                         ("melpa" . "https://melpa.org/packages/")))
+(setq package-archives '(("melpa" . "https://melpa.org/packages/")
+                         ("gnu" . "https://elpa.gnu.org/packages/")
+                         ("nongnu" . "https://elpa.nongnu.org/nongnu/")))
 (package-initialize)
+(unless package-archive-contents (package-refresh-contents))
+(unless (package-installed-p 'use-package) (package-install 'use-package))
 (require 'use-package)
-;; Installation is explicit: startup never refreshes archives or uses the network.
-(setq use-package-always-ensure nil)
-(defconst my-packages
-  '(evil corfu treemacs treemacs-evil nyan-mode vertico orderless marginalia consult))
-(defun my-install-packages ()
-  "Install the configured external packages, then restart Emacs."
-  (interactive)
-  (package-refresh-contents)
-  (dolist (package my-packages)
-    (unless (package-installed-p package) (package-install package)))
-  (message "Packages installed; restart Emacs"))
-(dolist (module '(config-core config-ui config-evil config-project
-                  config-completion config-cpp config-unreal config-treemacs
-                  config-perforce config-debug config-dashboard config-keybindings))
-  (require module))
+(setq use-package-always-ensure t)
+
+;; 2. Load custom modules from ~/.emacs.d/lisp/.
+(add-to-list 'load-path (expand-file-name "lisp" user-emacs-directory))
+
+;; 3. Load modules in dependency order.
+(require 'my-core)
+(require 'my-ui)
+(require 'my-theme)
+(require 'my-evil)
+(require 'my-completion)
+(require 'my-debug)
+(require 'my-projects)
+(require 'my-treemacs)
+(require 'my-editing)
+(require 'my-treesitter)
+(require 'my-lsp)
+(require 'my-languages)
+(require 'my-windows)
+(require 'my-clipboard)
+(require 'my-keybindings)
+(require 'my-search)
+(require 'my-eaf)
+
+;; 4. Keep Customize-generated state out of init.el.
 (setq custom-file (expand-file-name "custom.el" user-emacs-directory))
-(load custom-file 'noerror 'nomessage)
-(unless (cl-every #'package-installed-p my-packages)
-  (display-warning 'setup "Run M-x my-install-packages, then restart Emacs."))
+(when (file-readable-p custom-file)
+  (load custom-file nil 'nomessage))
+
 (provide 'init)
+;;; init.el ends here
