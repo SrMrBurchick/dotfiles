@@ -8,10 +8,11 @@
 ;; Emacs handles indentation, never clang-format.
 (electric-indent-mode 1)
 (setq read-process-output-max (* 1024 1024))
-(fset 'yes-or-no-p 'y-or-n-p)
+(setq use-short-answers t)
 (menu-bar-mode -1)
 (tool-bar-mode -1)
-(scroll-bar-mode -1)
+(when (fboundp 'scroll-bar-mode)
+  (scroll-bar-mode -1))
 (global-display-line-numbers-mode 1)
 (column-number-mode 1)
 (global-hl-line-mode 1)

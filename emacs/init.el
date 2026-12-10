@@ -1,4 +1,11 @@
-;;; init.el --- Modular Unreal/C++ Emacs config -*- lexical-binding: t; -*-
+;;; init.el --- Modular Emacs development configuration -*- lexical-binding: t; -*-
+
+;; Ubuntu's Emacs can have native compilation support without a GCC driver.
+(unless (executable-find "gcc")
+  (setq native-comp-jit-compilation nil
+        native-comp-deferred-compilation nil
+        native-comp-enable-subr-trampolines nil
+        package-native-compile nil))
 
 ;; 1. Initialize the package manager first, as in the original init.el.
 (require 'package)
@@ -32,6 +39,14 @@
 (require 'my-keybindings)
 (require 'my-search)
 (require 'my-eaf)
+
+;; Platform profiles are opt-in and never restored from history.
+(dolist (command '(my/stm32-enable my/stm32-disable my/stm32-toggle
+                   my/stm32-build my/stm32-debug))
+  (autoload command "my-stm32" nil t))
+(dolist (command '(my/unreal-enable my/unreal-disable my/unreal-toggle
+                   my/clangd-use-unreal-profile my/clangd-use-default-profile))
+  (autoload command "my-unreal" nil t))
 
 ;; 4. Keep Customize-generated state out of init.el.
 (setq custom-file (expand-file-name "custom.el" user-emacs-directory))

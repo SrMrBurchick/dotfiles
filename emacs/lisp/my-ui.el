@@ -18,7 +18,8 @@
     (set-frame-parameter nil 'alpha-background 85)
     (add-to-list 'default-frame-alist '(alpha-background . 85))))
 (add-hook 'after-init-hook #'my/apply-transparency)
-(set-fringe-mode '(16 . 8))
+(when (fboundp 'set-fringe-mode)
+  (set-fringe-mode '(16 . 8)))
 
 ;; Do not render visible TAB markers, arrows or trailing-whitespace marks.
 ;; A literal TAB displays as ordinary indentation of width 4.

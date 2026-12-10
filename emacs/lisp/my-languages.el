@@ -41,21 +41,30 @@
 ;;       (rassq-delete-all 'rustic-mode auto-mode-alist))
 ;; (add-to-list 'auto-mode-alist '("\\.rs\\'" . rust-mode))
 
+(defun my/cmake-language-server ()
+  "Find the optional CMake language server."
+  (or (executable-find "cmake-language-server")
+      (let ((path (expand-file-name "~/.local/bin/cmake-language-server")))
+        (when (file-executable-p path) path))))
+
+(defun my/cmake-lsp-ensure ()
+  "Start lsp-mode in CMake buffers when its server is installed."
+  (when (my/cmake-language-server)
+    (lsp-deferred)))
+
 (use-package cmake-mode
   :ensure t
   :mode ("CMakeLists\\.txt\\'" "\\.cmake\\'")
-  :hook ((cmake-mode . lsp-deferred)
-         (cmake-ts-mode . lsp-deferred)))
+  :hook ((cmake-mode . my/cmake-lsp-ensure)
+         (cmake-ts-mode . my/cmake-lsp-ensure)))
 
 (use-package cmake-font-lock
   :ensure t
   :after cmake-mode
   :config (cmake-font-lock-activate))
 (with-eval-after-load 'lsp-mode
-  (setq lsp-cmake-server-command
-        (expand-file-name "~/.local/bin/cmake-language-server")))
-
-(with-eval-after-load 'lsp-mode
+  (when-let* ((server (my/cmake-language-server)))
+    (setq lsp-cmake-server-command server))
   (setq lsp-log-io t))
 
 (provide 'my-languages)

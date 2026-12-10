@@ -27,12 +27,13 @@
   :type '(choice integer float) :group 'my/search)
 
 (defcustom my/search-excluded-directories
-  '("build" "build-*" "cmake-build-*" "Binaries" "Intermediate" "Saved"
-    "DerivedDataCache")
+  '("build" "build-*" "cmake-build-*")
   "Directory name globs skipped by default below the search root."
   :type '(repeat string) :group 'my/search)
 
 (defvar my/search-buffer nil "Most recently displayed search buffer.")
+(defvar my/search-extra-exclusion-functions nil
+  "Functions returning extra excluded directory names for a search directory.")
 (defvar-local my/search-view nil "Saved point, window start and scroll offsets.")
 (defvar-local my/search-globs nil "Additional ripgrep globs for this search.")
 (defvar-local my/search-skip-generated t "Whether to skip generated directories.")
@@ -139,7 +140,11 @@
          (filters (mapcar (lambda (glob) (concat "--glob=" glob)) my/search-globs))
          (generated (when my/search-skip-generated
                       (mapcar (lambda (dir) (concat "--glob=!**/" dir "/**"))
-                              my/search-excluded-directories))))
+                              (append my/search-excluded-directories
+                                      (apply #'append
+                                             (mapcar (lambda (fn)
+                                                       (funcall fn default-directory))
+                                                     my/search-extra-exclusion-functions)))))))
     (append options filters generated
             (when deadgrep--skip-if-vcs-ignore (list "--no-require-git"))
             (nthcdr (length options) arguments))))

@@ -1,11 +1,13 @@
 ;;; my-debug.el --- Dape debugging commands and breakpoint appearance. -*- lexical-binding: t; -*-
 
 ;; DAP
-(use-package cmake-integration
-  :ensure nil
-  :defer t
-  :vc (:url "https://github.com/darcamo/cmake-integration.git"
-       :rev "bb766cb487fd7618ad2ca980a6ecc3074aefe971"))
+(defun my/cmake-install-integration ()
+  "Install the CMake integration revision used by this configuration."
+  (interactive)
+  (require 'package-vc)
+  (package-vc-install
+   '(cmake-integration :url "https://github.com/darcamo/cmake-integration.git")
+   "bb766cb487fd7618ad2ca980a6ecc3074aefe971"))
 
 (autoload 'my/cmake-project-root "my-cmake-debug")
 (autoload 'my/cmake-operation "my-cmake-debug")

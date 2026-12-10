@@ -21,12 +21,6 @@
 ;; Clangd profiles
 ;; ============================================================
 
-(defvar my/unreal-clangd-project-roots nil
-  "Project roots explicitly opted into the Unreal clangd profile.")
-
-(add-to-list 'savehist-additional-variables
-             'my/unreal-clangd-project-roots)
-
 (savehist-mode 1)
 
 (defvar my/clangd-default-args
@@ -36,47 +30,48 @@
     "--log=error")
   "Default clangd arguments.")
 
-(defvar my/clangd-unreal-extra-args
-  '("-j=6"
-    "--clang-tidy=true"
-    "--function-arg-placeholders=true")
-  "Additional clangd arguments for Unreal Engine projects.")
+(defvar my/clangd-project-argument-functions nil
+  "Functions returning additional clangd arguments for a project root.")
 
-(defun my/clangd-command (_interactive project)
+(defun my/clangd-command (_interactive &optional project)
   "Return the clangd command for PROJECT."
-  (let ((root (and project (project-root project))))
-    (append
-     '("clangd")
-     my/clangd-default-args
-     (when (and root
-                (member
-                 (file-name-as-directory
-                  (expand-file-name root))
-                 my/unreal-clangd-project-roots))
-       my/clangd-unreal-extra-args))))
+  (let* ((project (or project (project-current nil)))
+         (root (and project (file-name-as-directory (project-root project)))))
+    (append '("clangd") my/clangd-default-args
+            (when root
+              (apply #'append
+                     (mapcar (lambda (fn) (funcall fn root))
+                             my/clangd-project-argument-functions))))))
 
-(defun my/clangd-use-unreal-profile ()
-  "Enable the Unreal clangd profile for the current project."
-  (interactive)
-  (let* ((project (project-current t))
-         (root (file-name-as-directory
-                (expand-file-name (project-root project)))))
-    (add-to-list 'my/unreal-clangd-project-roots root)
-    (savehist-save)
-    (message "Unreal clangd enabled for %s. Restart Eglot."
-             root)))
+(defun my/clangd-project-sessions (root)
+  "Capture C-family Eglot sessions affected by a profile change at ROOT."
+  (let (sessions affected)
+    (dolist (buffer (buffer-list))
+      (with-current-buffer buffer
+        (when (and (derived-mode-p 'c-mode 'c++-mode 'c-ts-mode 'c++-ts-mode)
+                   (my/eglot-active-p))
+          (let ((server (eglot-current-server)))
+            (when server
+              (push buffer (alist-get server sessions))
+              (when (and (file-in-directory-p default-directory root)
+                         (let ((project (project-current nil)))
+                           (or (null project) (file-equal-p (project-root project) root))))
+                (push server affected)))))))
+    (seq-filter (lambda (session) (memq (car session) affected)) sessions)))
 
-(defun my/clangd-use-default-profile ()
-  "Enable the default clangd profile for the current project."
-  (interactive)
-  (let* ((project (project-current t))
-         (root (file-name-as-directory
-                (expand-file-name (project-root project)))))
-    (setq my/unreal-clangd-project-roots
-          (delete root my/unreal-clangd-project-roots))
-    (savehist-save)
-    (message "Generic clangd enabled for %s. Restart Eglot."
-             root)))
+(defun my/clangd-restart-sessions (sessions)
+  "Stop SESSIONS and queue fresh Eglot connections in their buffers."
+  (dolist (session sessions)
+    (eglot-shutdown (car session))
+    ;; eglot-reconnect reuses the old command, including its arguments.
+    (dolist (buffer (cdr session))
+      (when (buffer-live-p buffer)
+        (with-current-buffer buffer (eglot-ensure))))))
+
+(defun my/clangd-ensure ()
+  "Start Eglot for C/C++ when clangd is available."
+  (when (executable-find "clangd" (file-remote-p default-directory))
+    (eglot-ensure)))
 
 ;; ============================================================
 ;; Syntax highlighting
@@ -107,10 +102,10 @@
   :ensure nil
   :demand t
 
-  :hook ((c-mode       . eglot-ensure)
-         (c++-mode     . eglot-ensure)
-         (c-ts-mode    . eglot-ensure)
-         (c++-ts-mode  . eglot-ensure)
+  :hook ((c-mode       . my/clangd-ensure)
+         (c++-mode     . my/clangd-ensure)
+         (c-ts-mode    . my/clangd-ensure)
+         (c++-ts-mode  . my/clangd-ensure)
          (rust-mode    . eglot-ensure)
          (rust-ts-mode . eglot-ensure))
 

@@ -1,18 +1,16 @@
-;;; my-projects.el --- project.el, Unreal roots and startup project list. -*- lexical-binding: t; -*-
+;;; my-projects.el --- project.el and startup project list. -*- lexical-binding: t; -*-
 
-;; Projects: project.el works with Git, manually registered folders, .uproject.
-;; Unreal detection is ONLY for project roots, not for clangd profiles.
 (require 'project)
 (require 'subr-x)
-;; (add-to-list 'project-vc-extra-root-markers
-;;              ".project-root")
 
-(defun my/unreal-project-root (dir)
-  (when (directory-files dir nil "\\.uproject\\'") dir))
-
-(defun my/project-try-unreal (dir)
-  (and-let* ((root (locate-dominating-file dir #'my/unreal-project-root)))
-            (cons 'transient root)))
+(defun my/project-explicit-root (directory roots)
+  "Return the most specific root containing DIRECTORY from ROOTS."
+  (unless (file-remote-p directory)
+    (let (best)
+      (dolist (root roots best)
+        (when (and (> (length root) (length best))
+                   (file-in-directory-p directory root))
+          (setq best root))))))
 
 (defun my/project-try-registered (dir)
   "Make manually remembered non-Git folders valid project.el projects."
@@ -26,7 +24,6 @@
     (when best (cons 'transient best))))
 
 ;; Git projects retain their built-in project.el discovery.
-(add-hook 'project-find-functions #'my/project-try-unreal t)
 (add-hook 'project-find-functions #'my/project-try-registered t)
 
 ;; Choosing a project immediately offers files to open (not an extra menu).

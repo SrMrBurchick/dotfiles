@@ -12,11 +12,14 @@
                   "site-lisp/emacs-application-framework/" user-emacs-directory)))
   (when (file-directory-p eaf-path)
     (add-to-list 'load-path eaf-path)
-    (require 'eaf)
-    (require 'eaf-pdf-viewer)
-    (require 'eaf-image-viewer)
-    (require 'eaf-markdown-previewer)
-    (require 'eaf-file-manager)))
+    (condition-case err
+        (progn
+          (require 'eaf)
+          (require 'eaf-pdf-viewer)
+          (require 'eaf-image-viewer)
+          (require 'eaf-markdown-previewer)
+          (require 'eaf-file-manager))
+      (error (display-warning 'my-eaf (error-message-string err))))))
 
 (provide 'my-eaf)
 ;;; my-eaf.el ends here

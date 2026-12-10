@@ -6,7 +6,6 @@
 (require 'project)
 (require 'savehist)
 (require 'subr-x)
-(require 'cmake-integration)
 (require 'my-projects)
 
 (defvar dape-active-mode)
@@ -55,8 +54,11 @@ Set to nil to use Dape output for noninteractive programs."
         (when (re-search-forward (concat "^" (regexp-quote key) ":[^=]+=\\(.*\\)$") nil t)
           (match-string-no-properties 1))))))
 
+(defvar my/cmake-excluded-project-functions nil
+  "Functions that return non-nil to skip automatic CMake handling for a root.")
+
 (defun my/cmake-project-root ()
-  "Return the primary local CMake source root, outside Unreal projects."
+  "Return the primary local CMake source root eligible for this workflow."
   (unless (file-remote-p default-directory)
     (let* ((directory (file-name-as-directory (file-truename default-directory)))
            (dependency-tree
@@ -79,11 +81,9 @@ Set to nil to use Dape output for noninteractive programs."
         (setq directory (unless (equal directory repository) (file-name-parent-directory directory))))
       (when (and owner (file-readable-p (expand-file-name "CMakeLists.txt" owner)))
         (setq root (file-name-as-directory (file-truename owner))))
-      (unless (or (null root)
-                  (locate-dominating-file
-                   root (lambda (dir)
-                          (or (my/unreal-project-root dir)
-                              (file-exists-p (expand-file-name "Engine/Build/Build.version" dir))))))
+      (when (and root
+                 (not (run-hook-with-args-until-success
+                       'my/cmake-excluded-project-functions root)))
         root))))
 
 (defun my/cmake-preset (&optional select)
@@ -107,6 +107,8 @@ Set to nil to use Dape output for noninteractive programs."
 (defun my/cmake-select-preset ()
   "Select a configure preset or an isolated debug build."
   (interactive)
+  (unless (require 'cmake-integration nil t)
+    (user-error "Install cmake-integration with M-x my/cmake-install-integration"))
   (let ((default-directory (or (my/cmake-project-root) (user-error "No local CMake project"))))
     (my/cmake-preset t)))
 
@@ -250,6 +252,8 @@ Set to nil to use Dape output for noninteractive programs."
 
 (defun my/cmake-operation (action &optional root)
   "Run a CMake ACTION for ROOT, defaulting to the current project."
+  (unless (require 'cmake-integration nil t)
+    (user-error "Install cmake-integration with M-x my/cmake-install-integration"))
   (let* ((root (or root (my/cmake-project-root) (user-error "No local CMake project")))
          (tree (my/cmake-build-tree root))
          (build (car tree))
